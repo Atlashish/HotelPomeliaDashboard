@@ -3,7 +3,7 @@
 import { fetchAPI } from '../main';
 import { ref } from 'vue';
 
-const urlAPI = 'https://ott-fogliata.github.io/vuejs-s2i-repository/solar-panels.json#'
+const urlAPI = '/solar-panels.json' // Sample data: the original course API is no longer online
 const logs = ref([]);
 
 function logsData(data){

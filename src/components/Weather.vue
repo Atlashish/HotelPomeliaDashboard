@@ -1,7 +1,7 @@
 <script setup>
 
 import { fetchAPI } from '../main';
-import { ref, onMounted, computed } from 'vue';
+import { ref, onMounted, onUnmounted, computed } from 'vue';
 
 // API URL for weather data
 const urlAPI = "https://api.open-meteo.com/v1/forecast?latitude=41.8919&longitude=12.5113&current=temperature_2m,relative_humidity_2m,is_day,rain,cloud_cover,wind_speed_10m&hourly=temperature_2m&timezone=auto";
@@ -39,14 +39,16 @@ const counterDigits = computed(() => {
 });
 
 // Fetch API data on component mount and update the counter every second
+let timer;
 onMounted(() => {
-    setInterval(() => {
+    timer = setInterval(() => {
         counter.value++;
         if (counter.value >= 86400) {
             counter.value = 0;
         }
     }, 1000);
 })
+onUnmounted(() => clearInterval(timer))
 
 </script>
 
@@ -63,7 +65,7 @@ onMounted(() => {
                     v-else-if="day === 0 && rain === 0 && clouds < 20" />
                 <img class="weather-icon" src="../assets/img/moon-cloudy.png" alt="moon-cloudy"
                     v-else-if="day === 0 && rain === 0 && clouds >= 20 && clouds < 60" />
-                <img class="weather-icon" src="../assets/img/raining.png" alt="rain" v-else-if="rain === 1" />
+                <img class="weather-icon" src="../assets/img/raining.png" alt="rain" v-else-if="rain > 0" />
                 <img class="weather-icon" src="../assets/img/sun-cloudy.png" alt="sun-cloudy"
                     v-else-if="day === 1 && rain === 0 && clouds >= 20 && clouds < 60" />
                 <img class="weather-icon" src="../assets/img/clouds.png" alt="clouds" v-else-if="clouds >= 60" />

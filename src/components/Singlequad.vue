@@ -1,10 +1,9 @@
 <script setup>
 
-import { defineProps } from 'vue';
-
-const props = defineProps({
+defineProps({
     title: String,
-    value: Number
+    value: Number,
+    unit: String
 });
 
 </script>
@@ -17,7 +16,7 @@ const props = defineProps({
                 <h2 class="title">{{ title }}</h2>
             </div>
             <div class="api-container">
-                <h1 class="api">{{ value }} kW</h1>
+                <h1 class="api">{{ value }} {{ unit }}</h1>
             </div>
         </div>
     </div>

@@ -8,7 +8,7 @@ import Logs from './components/Logs.vue';
 </script>
 
 <template>
-  <body>
+  <div class="page">
     <!-- Define the header of the page -->
     <header>
       <div class="logo-container">
@@ -31,12 +31,12 @@ import Logs from './components/Logs.vue';
       </div>
     </main>
 
-  </body>
+  </div>
 </template>
 
 <style scoped>
-/* Set the background image of the body and size it to cover the entire page */
-body {
+/* Set the background image of the page and size it to cover it entirely */
+.page {
   background-image: url('./assets/img/pexels-ákos-szabó-440731.jpg');
   background-size: cover;
 }
@@ -102,7 +102,7 @@ header {
 
 /* Define the media query for screens with a maximum width of 950px */
 @media only screen and (max-width: 950px) {
-  body {
+  .page {
     background-image: none;
     background-color: #638fdc;
     height: 100%;
