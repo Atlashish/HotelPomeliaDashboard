@@ -5,7 +5,7 @@ import Singlequad from './Singlequad.vue';
 
 import { ref } from 'vue';
 
-const urlAPI = 'https://ott-fogliata.github.io/vuejs-s2i-repository/solar-panels.json#'
+const urlAPI = '/solar-panels.json' // Sample data: the original course API is no longer online
 const powerProduction = ref(0);
 const monthEnergy = ref(0);
 const todayEnergy = ref(0);
@@ -24,10 +24,10 @@ fetchAPI(urlAPI, energyData);
 </script>
 
 <template> 
-    <Singlequad :title="'Power Production'" :value="powerProduction"/>
-    <Singlequad :title="'Month Energy'" :value="monthEnergy"/>
-    <Singlequad :title="'Today Energy'" :value="todayEnergy"/>
-    <Singlequad :title="'Left Time Energy'" :value="leftTimeEnergy"/>
+    <Singlequad :title="'Power Production'" :value="powerProduction" unit="kW"/>
+    <Singlequad :title="'Month Energy'" :value="monthEnergy" unit="kWh"/>
+    <Singlequad :title="'Today Energy'" :value="todayEnergy" unit="kWh"/>
+    <Singlequad :title="'Left Time Energy'" :value="leftTimeEnergy" unit="kWh"/>
 </template>
 
 <style scoped></style>

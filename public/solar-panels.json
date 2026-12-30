@@ -1,0 +1,12 @@
+{
+  "power-production": 42,
+  "month-energy": 6180,
+  "today-energy": 214,
+  "left-time-energy": 96,
+  "logs": [
+    { "type": "info", "date": "2023-12-04 08:00", "text": "Solar panels online" },
+    { "type": "warning", "date": "2023-12-04 10:35", "text": "Panel 7 output below average" },
+    { "type": "error", "date": "2023-12-04 11:10", "text": "Panel 7 connection lost" },
+    { "type": "info", "date": "2023-12-04 11:45", "text": "Panel 7 connection restored" }
+  ]
+}

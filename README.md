@@ -4,7 +4,9 @@
 
 # Description 📚
 
-The site shows the dashboard of the eco-hotel Pomelia. On the left we find four boxes that describe the consumption of the hotel's solar panels; on the right, however, we find: a weather section of the weather in Rome, where the hotel is located, with underneath a counter that describes the kWh of the current day, and solar panel system logs.
+The site shows the dashboard of the eco-hotel Pomelia. On the left we find four boxes that describe the consumption of the hotel's solar panels; on the right, however, we find: a weather section of the weather in Rome, where the hotel is located, with underneath a counter of the seconds elapsed in the current day, and solar panel system logs.
+
+The weather is live, from the Open-Meteo API. The solar panel values are sample data (`public/solar-panels.json`), because the original API is no longer online.
 
 # Vue.js 🟢
 
